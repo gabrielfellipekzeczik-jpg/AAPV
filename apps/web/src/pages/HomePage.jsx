@@ -104,25 +104,38 @@ function DonationCard({ settings, pixAmounts, whatsappLink }) {
         setModalOpen(true);
     };
 
-    return (
-        <div className="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(155deg,hsl(355_78%_50%),hsl(348_70%_38%))] p-6 text-white shadow-[0_30px_60px_-35px_rgba(180,20,35,0.7)] sm:p-8">
-            <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-white/10" />
-            <div className="relative">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-primary">
-                    <Heart className="h-3 w-3 fill-primary" /> Mais escolhido
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Doação Única</h3>
-                <p className="mt-1.5 text-sm text-white/80">Escolha o valor da sua contribuição</p>
+    const singleBenefits = [
+        'Apoio imediato aos projetos',
+        '100% revertido em cesta básica, fraldas e medicamentos',
+        'Doação segura via PIX',
+        'Transparência total na aplicação',
+    ];
 
-                <p className="mt-6 text-xs uppercase tracking-widest text-white/70">a partir de</p>
-                <p className="font-display text-4xl font-extrabold sm:text-5xl">
-                    R$ {valid ? value.toLocaleString('pt-BR') : '—'}
+    return (
+        <div className="relative flex h-full flex-col rounded-3xl bg-[linear-gradient(155deg,hsl(355_78%_50%),hsl(348_70%_38%))] p-7 pt-9 text-white shadow-2xl shadow-primary/25 lg:-translate-y-4">
+            <div className="absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-primary shadow-lg">
+                <Heart className="h-3 w-3" fill="currentColor" /> Mais escolhido
+            </div>
+
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20">
+                <Heart className="h-[22px] w-[22px] text-white" fill="currentColor" />
+            </div>
+            <h3 className="mt-4 font-display text-xl font-bold">Doação Única</h3>
+            <p className="mt-1 text-sm text-white/70">Escolha o valor da sua contribuição</p>
+
+            <div className="mt-4">
+                <p className="text-xs text-white/70">a partir de</p>
+                <p className="flex items-baseline gap-1">
+                    <span className="font-display text-4xl font-extrabold">R$ {valid ? value.toLocaleString('pt-BR') : '—'}</span>
+                    <span className="text-xs text-white/70">ou mais</span>
                 </p>
                 {!free && selectedAmountRow?.impact_text && (
                     <p className="mt-1 text-sm text-white/85">{selectedAmountRow.impact_text}</p>
                 )}
+            </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div className="mt-4">
+                <div className="mb-2 grid grid-cols-4 gap-2">
                     {pixAmounts.map((a) => {
                         const active = !free && Number(selected) === Number(a.amount);
                         return (
@@ -130,8 +143,8 @@ function DonationCard({ settings, pixAmounts, whatsappLink }) {
                                 key={a.id ?? a.amount}
                                 type="button"
                                 onClick={() => { setSelected(a.amount); setFree(false); }}
-                                className={`min-h-[44px] rounded-xl px-3 py-2.5 text-sm font-semibold transition-all active:scale-[0.98] ${
-                                    active ? 'bg-white text-primary shadow-lg' : 'bg-white/15 text-white hover:bg-white/25'
+                                className={`min-h-[38px] rounded-lg text-sm font-bold transition-all active:scale-[0.98] ${
+                                    active ? 'bg-white text-primary' : 'bg-white/15 text-white hover:bg-white/25'
                                 }`}
                             >
                                 R$ {a.amount}
@@ -139,12 +152,11 @@ function DonationCard({ settings, pixAmounts, whatsappLink }) {
                         );
                     })}
                 </div>
-
                 <button
                     type="button"
                     onClick={() => setFree(true)}
-                    className={`mt-2.5 min-h-[44px] w-full rounded-xl px-4 py-2.5 text-sm font-semibold transition-all active:scale-[0.98] ${
-                        free ? 'bg-white text-primary shadow-lg' : 'bg-white/15 text-white hover:bg-white/25'
+                    className={`min-h-[38px] w-full rounded-lg text-sm font-bold transition-all active:scale-[0.98] ${
+                        free ? 'bg-white text-primary' : 'bg-white/15 text-white hover:bg-white/25'
                     }`}
                 >
                     Valor Livre
@@ -161,38 +173,38 @@ function DonationCard({ settings, pixAmounts, whatsappLink }) {
                             value={custom}
                             onChange={(e) => setCustom(e.target.value.replace(/[^0-9.,]/g, ''))}
                             placeholder="Ex: 75"
-                            className="w-full rounded-xl border border-white/40 bg-white/95 px-4 py-2.5 text-base font-semibold text-primary placeholder:text-primary/40 focus:outline-none focus:ring-2 focus:ring-white"
+                            className="w-full rounded-lg border border-white/40 bg-white/95 px-4 py-2.5 text-base font-semibold text-primary placeholder:text-primary/40 focus:outline-none focus:ring-2 focus:ring-white"
                         />
                         {!valid && custom.length > 0 && (
                             <p className="mt-1.5 text-xs text-white">Informe um valor maior que zero.</p>
                         )}
                     </div>
                 )}
-
-                <ul className="mt-5 space-y-2 text-sm text-white/90">
-                    {['Fortalece nossas ações', 'Impacto direto e imediato'].map((t) => (
-                        <li key={t} className="flex items-center gap-2.5">
-                            <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} /> {t}
-                        </li>
-                    ))}
-                </ul>
-
-                <button
-                    type="button"
-                    onClick={openDonation}
-                    disabled={!valid}
-                    className="mt-6 flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-6 text-base font-bold text-primary shadow-xl transition-transform hover:-translate-y-0.5 active:scale-[0.99] disabled:opacity-60"
-                >
-                    <Wallet className="h-4 w-4" />
-                    Doar via PIX
-                </button>
-                <p className="mt-2.5 text-center text-xs text-white/75">
-                    Chave PIX ({settings.pix_key_label || 'telefone'}): <span className="font-semibold text-white">{settings.pix_key}</span>
-                </p>
-                <p className="mt-1 text-center text-xs text-white/70">
-                    Enviou? <a href={whatsappLink} target="_blank" rel="noreferrer" className="underline">Nos avise pelo WhatsApp</a> para acompanhar a entrega da sua doação.
-                </p>
             </div>
+
+            <ul className="mt-5 flex-1 space-y-2.5 text-sm text-white/90">
+                {singleBenefits.map((t) => (
+                    <li key={t} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2.5} /> <span>{t}</span>
+                    </li>
+                ))}
+            </ul>
+
+            <button
+                type="button"
+                onClick={openDonation}
+                disabled={!valid}
+                className="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-white text-sm font-bold text-primary shadow-xl transition-transform hover:-translate-y-0.5 active:scale-[0.99] disabled:opacity-60"
+            >
+                <Wallet className="h-4 w-4" />
+                Doar R$ {valid ? value.toLocaleString('pt-BR') : ''} via PIX
+            </button>
+            <p className="mt-2.5 text-center text-xs text-white/75">
+                Chave PIX ({settings.pix_key_label || 'telefone'}): <span className="font-semibold text-white">{settings.pix_key}</span>
+            </p>
+            <p className="mt-1 text-center text-xs text-white/70">
+                Enviou? <a href={whatsappLink} target="_blank" rel="noreferrer" className="underline">Nos avise pelo WhatsApp</a> para acompanhar a entrega da sua doação.
+            </p>
 
             <PixModal
                 open={modalOpen}
@@ -211,26 +223,34 @@ function MonthlySupportCard({ settings }) {
     const [modalOpen, setModalOpen] = useState(false);
     const amount = Number(settings.monthly_amount) || 30;
 
+    const monthlyBenefits = [
+        'Apoio contínuo aos projetos da AAPV',
+        'Ajuda mensal às famílias atendidas',
+        'Acompanhe o impacto da sua contribuição',
+        'Cancele quando quiser',
+    ];
+
     return (
-        <div className="flex h-full flex-col rounded-[1.75rem] border border-border bg-white p-6 shadow-[0_16px_36px_-30px_rgba(120,20,30,0.35)]">
-            <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
-                    <Calendar className="h-5 w-5" strokeWidth={1.8} />
-                </div>
-                <Heart className="h-5 w-5 text-primary/15" />
+        <div className="relative flex h-full flex-col rounded-3xl border border-border bg-white p-7 shadow-sm transition-shadow hover:shadow-xl">
+            <Heart className="absolute right-5 top-5 h-8 w-8 text-primary/[0.08]" fill="currentColor" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary">
+                <Calendar className="h-[22px] w-[22px] text-primary" strokeWidth={1.8} />
             </div>
             <h3 className="mt-4 font-display text-xl font-bold text-foreground">Apoiador Mensal</h3>
             <p className="mt-1 text-sm text-muted-foreground">Apoio contínuo e recorrente</p>
 
-            <p className="mt-5 text-xs uppercase tracking-widest text-muted-foreground">a partir de</p>
-            <p className="font-display text-3xl font-extrabold text-foreground">
-                R$ {amount}<span className="text-base font-semibold text-muted-foreground">/mês</span>
-            </p>
+            <div className="mt-4">
+                <p className="text-xs text-muted-foreground">a partir de</p>
+                <p className="flex items-baseline gap-1">
+                    <span className="font-display text-4xl font-extrabold text-foreground">R$ {amount}</span>
+                    <span className="text-xs text-muted-foreground">/mês</span>
+                </p>
+            </div>
 
-            <ul className="mt-5 flex-1 space-y-2 text-sm text-foreground/80">
-                {['Garante entregas mensais às famílias atendidas', 'Acompanhe o impacto da sua contribuição'].map((t) => (
-                    <li key={t} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} /> {t}
+            <ul className="mt-5 flex-1 space-y-2.5 text-sm text-foreground/75">
+                {monthlyBenefits.map((t) => (
+                    <li key={t} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} /> <span>{t}</span>
                     </li>
                 ))}
             </ul>
@@ -238,7 +258,7 @@ function MonthlySupportCard({ settings }) {
             <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="mt-6 flex min-h-[46px] items-center justify-center gap-2 rounded-full border-2 border-primary/25 px-6 text-sm font-bold text-primary transition-colors hover:bg-secondary"
+                className="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-primary text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-white"
             >
                 <Wallet className="h-4 w-4" />
                 Doar via PIX
@@ -261,21 +281,30 @@ function VolunteerCard({ settings }) {
     const message = settings.volunteer_whatsapp_message || 'Olá! Quero ser voluntário(a) da AAPV.';
     const volunteerLink = `https://wa.me/${settings.whatsapp_number}?text=${encodeURIComponent(message)}`;
 
+    const volunteerBenefits = [
+        'Participação ativa nas ações da AAPV',
+        'Ajude na logística e nas entregas',
+        'Conecte-se com quem também quer ajudar',
+        'Faça parte da nossa rede de voluntários',
+    ];
+
     return (
-        <div className="flex h-full flex-col rounded-[1.75rem] border border-border bg-white p-6 shadow-[0_16px_36px_-30px_rgba(120,20,30,0.35)]">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
-                <Users className="h-5 w-5" strokeWidth={1.8} />
+        <div className="relative flex h-full flex-col rounded-3xl border border-border bg-white p-7 shadow-sm transition-shadow hover:shadow-xl">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary">
+                <Users className="h-[22px] w-[22px] text-primary" strokeWidth={1.8} />
             </div>
             <h3 className="mt-4 font-display text-xl font-bold text-foreground">Seja Colaborador(a)</h3>
             <p className="mt-1 text-sm text-muted-foreground">Doe seu tempo para ajudar famílias carentes</p>
 
-            <p className="mt-5 text-xs uppercase tracking-widest text-muted-foreground">sua contribuição</p>
-            <p className="font-display text-2xl italic font-semibold text-foreground">Tempo</p>
+            <div className="mt-4">
+                <p className="text-xs text-muted-foreground">sua contribuição</p>
+                <p className="font-display text-3xl italic font-bold text-foreground">Tempo</p>
+            </div>
 
-            <ul className="mt-5 flex-1 space-y-2 text-sm text-foreground/80">
-                {['Participe das ações da AAPV', 'Faça parte da nossa rede de voluntários'].map((t) => (
-                    <li key={t} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} /> {t}
+            <ul className="mt-5 flex-1 space-y-2.5 text-sm text-foreground/75">
+                {volunteerBenefits.map((t) => (
+                    <li key={t} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} /> <span>{t}</span>
                     </li>
                 ))}
             </ul>
@@ -284,7 +313,7 @@ function VolunteerCard({ settings }) {
                 href={volunteerLink}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 flex min-h-[46px] items-center justify-center gap-2 rounded-full border-2 border-primary/25 px-6 text-sm font-bold text-primary transition-colors hover:bg-secondary"
+                className="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-primary text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-white"
             >
                 Quero Participar
             </a>
@@ -505,7 +534,7 @@ export default function HomePage() {
                         </span>
                     </div>
                 </Reveal>
-                <div className="mt-10 grid items-start gap-6 lg:grid-cols-3 lg:items-center">
+                <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-3 lg:gap-8">
                     <Reveal delay={0.05}>
                         <MonthlySupportCard settings={settings} />
                     </Reveal>
