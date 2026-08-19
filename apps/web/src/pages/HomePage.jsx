@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
-import { Heart, Copy, Check, MessageCircle, ArrowRight, Menu, X, Wallet, ChevronDown } from 'lucide-react';
+import { Heart, Copy, Check, MessageCircle, ArrowRight, Menu, X, Wallet, ChevronDown, Lock } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import CountUp from '@/components/CountUp';
 import PixModal from '@/components/PixModal';
@@ -37,6 +37,13 @@ function Header({ settings }) {
                         </a>
                     ))}
                     <a
+                        href="/admin/login"
+                        className="flex items-center gap-1.5 text-sm font-medium text-foreground/50 transition-colors hover:text-primary"
+                        title="Área administrativa"
+                    >
+                        <Lock className="h-3.5 w-3.5" /> Admin
+                    </a>
+                    <a
                         href="#doacao"
                         className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[0_10px_24px_-10px_hsl(355_78%_56%)] transition-transform hover:-translate-y-px active:scale-[0.98]"
                     >
@@ -64,6 +71,12 @@ function Header({ settings }) {
                             {n.label}
                         </a>
                     ))}
+                    <a
+                        href="/admin/login"
+                        className="flex items-center gap-1.5 py-3 text-sm font-medium text-foreground/50"
+                    >
+                        <Lock className="h-3.5 w-3.5" /> Admin
+                    </a>
                 </nav>
             )}
         </header>
@@ -105,6 +118,9 @@ function DonationCard({ settings, pixAmounts, whatsappLink }) {
                 <p className="font-display text-4xl font-extrabold sm:text-5xl">
                     R$ {valid ? value.toLocaleString('pt-BR') : '—'}
                 </p>
+                {!free && selectedAmountRow?.impact_text && (
+                    <p className="mt-1 text-sm text-white/85">{selectedAmountRow.impact_text}</p>
+                )}
 
                 <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                     {pixAmounts.map((a) => {
@@ -390,27 +406,25 @@ export default function HomePage() {
 
             {/* DOAÇÃO */}
             <section id="doacao" className="mx-auto max-w-[76rem] scroll-mt-24 px-5 py-14">
-                <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr]">
-                    <Reveal>
-                        <h2 className="font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+                <Reveal>
+                    <div className="mx-auto max-w-xl text-center">
+                        <p className="text-xs uppercase tracking-[0.16em] text-primary">Junte-se a nós</p>
+                        <h2 className="mt-2 font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
                             {settings.doacao_title}
                         </h2>
                         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                             {settings.doacao_subtitle}
                         </p>
-                        <dl className="mt-6 space-y-3 border-l-2 border-primary/25 pl-5">
-                            {pixAmounts.filter((a) => a.impact_text).map((a) => (
-                                <div key={a.id ?? a.amount}>
-                                    <dt className="font-display text-lg font-bold text-primary">R$ {a.amount}</dt>
-                                    <dd className="text-sm text-muted-foreground">{a.impact_text}</dd>
-                                </div>
-                            ))}
-                        </dl>
-                    </Reveal>
-                    <Reveal delay={0.1}>
+                        <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-secondary px-4 py-1.5 text-xs font-semibold text-primary">
+                            <Wallet className="h-3.5 w-3.5" /> Pagamento via PIX — rápido e seguro
+                        </span>
+                    </div>
+                </Reveal>
+                <Reveal delay={0.1}>
+                    <div className="mx-auto mt-8 max-w-md">
                         <DonationCard settings={settings} pixAmounts={pixAmounts} whatsappLink={whatsappLink} />
-                    </Reveal>
-                </div>
+                    </div>
+                </Reveal>
             </section>
 
             {/* GALERIA */}
@@ -425,7 +439,7 @@ export default function HomePage() {
                             {settings.galeria_subtitle}
                         </p>
                     </Reveal>
-                    <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                         {visibleGallery.map((g, i) => (
                             <Reveal key={g.id ?? g.image_url} delay={0.05 * i}>
                                 <figure className="group relative overflow-hidden rounded-[1.25rem] bg-white shadow-[0_20px_40px_-28px_rgba(120,20,30,0.4)]">
@@ -477,36 +491,36 @@ export default function HomePage() {
 
                 {/* Topo da hierarquia */}
                 {(teamLevel0.length > 0 || teamLevel1.length > 0) && (
-                    <div className="mt-10 flex flex-col items-center gap-5">
+                    <div className="mt-8 flex flex-col items-center gap-3">
                         {teamLevel0.map((t) => {
                             const Icon = getIcon(t.icon);
                             return (
                                 <Reveal key={t.id ?? t.name_label}>
-                                    <div className="w-full max-w-md rounded-[1.5rem] border-2 border-primary bg-white p-5 text-center shadow-[0_24px_50px_-30px_rgba(180,20,35,0.5)]">
-                                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-white">
-                                            <Icon className="h-6 w-6" strokeWidth={1.8} />
+                                    <div className="w-full max-w-xs rounded-2xl border-2 border-primary bg-white p-4 text-center shadow-[0_18px_36px_-26px_rgba(180,20,35,0.5)]">
+                                        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-white">
+                                            <Icon className="h-5 w-5" strokeWidth={1.8} />
                                         </div>
-                                        <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-primary">{t.role_title}</p>
-                                        <h3 className="mt-1 font-display text-xl font-extrabold">{t.name_label}</h3>
-                                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.description}</p>
+                                        <p className="mt-2.5 text-[10px] uppercase tracking-[0.14em] text-primary">{t.role_title}</p>
+                                        <h3 className="mt-0.5 font-display text-base font-extrabold">{t.name_label}</h3>
+                                        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{t.description}</p>
                                     </div>
                                 </Reveal>
                             );
                         })}
 
-                        {teamLevel1.length > 0 && <div className="h-8 w-px bg-primary/30" aria-hidden="true" />}
+                        {teamLevel1.length > 0 && <div className="h-6 w-px bg-primary/30" aria-hidden="true" />}
 
                         {teamLevel1.map((t, i) => {
                             const Icon = getIcon(t.icon);
                             return (
                                 <Reveal key={t.id ?? t.name_label} delay={0.1 + 0.05 * i}>
-                                    <div className="w-full max-w-sm rounded-[1.25rem] border border-primary/30 bg-secondary p-4 text-center">
-                                        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary">
-                                            <Icon className="h-5 w-5" strokeWidth={1.8} />
+                                    <div className="w-full max-w-[15rem] rounded-xl border border-primary/30 bg-secondary p-3 text-center">
+                                        <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15 text-primary">
+                                            <Icon className="h-4 w-4" strokeWidth={1.8} />
                                         </div>
-                                        <p className="mt-2.5 text-[11px] uppercase tracking-[0.16em] text-primary">{t.role_title}</p>
-                                        <h3 className="mt-1 font-display text-lg font-bold">{t.name_label}</h3>
-                                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t.description}</p>
+                                        <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-primary">{t.role_title}</p>
+                                        <h3 className="mt-0.5 font-display text-sm font-bold">{t.name_label}</h3>
+                                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t.description}</p>
                                     </div>
                                 </Reveal>
                             );
@@ -517,24 +531,24 @@ export default function HomePage() {
                 {/* Conector para as equipes */}
                 {teamLevel2.length > 0 && (
                     <>
-                        <div className="mx-auto mt-5 h-6 w-px bg-primary/30" aria-hidden="true" />
-                        <div className="mx-auto hidden h-px max-w-[60rem] bg-primary/25 sm:block" aria-hidden="true" />
+                        <div className="mx-auto mt-4 h-5 w-px bg-primary/30" aria-hidden="true" />
+                        <div className="mx-auto hidden h-px max-w-[50rem] bg-primary/25 sm:block" aria-hidden="true" />
                     </>
                 )}
 
                 {/* Equipes operacionais */}
-                <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {teamLevel2.map((t, i) => {
                         const Icon = getIcon(t.icon);
                         return (
                             <Reveal key={t.id ?? t.name_label} delay={0.06 * i}>
-                                <div className="flex h-full flex-col rounded-[1.25rem] border border-border bg-white p-5 shadow-[0_16px_36px_-28px_rgba(120,20,30,0.35)] transition-transform hover:-translate-y-1">
-                                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                                        <Icon className="h-5 w-5" strokeWidth={1.8} />
+                                <div className="flex h-full flex-col rounded-xl border border-border bg-white p-4 shadow-[0_12px_28px_-24px_rgba(120,20,30,0.35)] transition-transform hover:-translate-y-1">
+                                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                                        <Icon className="h-4 w-4" strokeWidth={1.8} />
                                     </div>
-                                    <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-primary">{t.role_title}</p>
-                                    <h3 className="mt-1 font-display text-base font-bold leading-tight">{t.name_label}</h3>
-                                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t.description}</p>
+                                    <p className="mt-2.5 text-[10px] uppercase tracking-[0.12em] text-primary">{t.role_title}</p>
+                                    <h3 className="mt-1 font-display text-sm font-bold leading-tight">{t.name_label}</h3>
+                                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t.description}</p>
                                 </div>
                             </Reveal>
                         );
