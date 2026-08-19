@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
-import { Heart, Copy, Check, MessageCircle, ArrowRight, Menu, X, Wallet } from 'lucide-react';
+import { Heart, Copy, Check, MessageCircle, ArrowRight, Menu, X, Wallet, ChevronDown } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import CountUp from '@/components/CountUp';
 import PixModal from '@/components/PixModal';
@@ -231,6 +231,10 @@ export default function HomePage() {
         }
     };
 
+    const [galleryExpanded, setGalleryExpanded] = useState(false);
+    const GALLERY_PAGE_SIZE = 8;
+    const visibleGallery = galleryExpanded ? gallery : gallery.slice(0, GALLERY_PAGE_SIZE);
+
     const teamLevel0 = team.filter((t) => Number(t.level) === 0);
     const teamLevel1 = team.filter((t) => Number(t.level) === 1);
     const teamLevel2 = team.filter((t) => Number(t.level) === 2);
@@ -241,7 +245,7 @@ export default function HomePage() {
                 <title>AAPV - Associação Amor pela Vida | Doe cesta básica, fraldas e medicamentos</title>
                 <meta
                     name="description"
-                    content="A AAPV (Associação Amor pela Vida) transforma doações em cesta básica, fraldas e medicamentos para famílias em situação de vulnerabilidade. Doe via PIX ou fale conosco no WhatsApp."
+                    content="A AAPV (Associação Amor pela Vida) transforma doações em cesta básica, fraldas e medicamentos para famílias carentes com crianças e adultos com necessidades especiais. Doe via PIX ou fale conosco no WhatsApp."
                 />
             </Helmet>
 
@@ -288,7 +292,7 @@ export default function HomePage() {
                         <div className="absolute -left-6 -top-6 hidden h-28 w-28 rounded-full bg-primary/10 lg:block" />
                         <img
                             src={settings.hero_image}
-                            alt="Voluntários da AAPV entregando cestas básicas a famílias"
+                            alt="Voluntárias da AAPV acolhendo famílias com fraldas doadas"
                             className="relative w-full rounded-[2rem] object-cover shadow-[0_40px_70px_-35px_rgba(120,20,30,0.45)]"
                         />
                         <div className="relative -mt-10 ml-auto w-fit rounded-2xl bg-white px-6 py-4 shadow-xl">
@@ -365,12 +369,12 @@ export default function HomePage() {
                     <div className="mt-12 grid gap-6 md:grid-cols-2">
                         <img
                             src={settings.acoes_image_1}
-                            alt="Voluntária entregando fraldas e medicamentos a uma senhora idosa"
+                            alt="Fraldas doadas pela AAPV organizadas para entrega"
                             className="h-72 w-full rounded-[1.75rem] object-cover"
                         />
                         <img
                             src={settings.acoes_image_2}
-                            alt="Ação solidária da AAPV em praça de bairro com voluntários organizando doações"
+                            alt="Cesta básica entregue pela AAPV a uma família"
                             className="h-72 w-full rounded-[1.75rem] object-cover"
                         />
                     </div>
@@ -415,7 +419,7 @@ export default function HomePage() {
                         </p>
                     </Reveal>
                     <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                        {gallery.map((g, i) => (
+                        {visibleGallery.map((g, i) => (
                             <Reveal key={g.id ?? g.image_url} delay={0.05 * i}>
                                 <figure className="group relative overflow-hidden rounded-[1.5rem] bg-white shadow-[0_24px_50px_-30px_rgba(120,20,30,0.4)]">
                                     <div className="aspect-[4/3] overflow-hidden">
@@ -437,6 +441,18 @@ export default function HomePage() {
                             </Reveal>
                         ))}
                     </div>
+                    {gallery.length > GALLERY_PAGE_SIZE && (
+                        <div className="mt-10 flex justify-center">
+                            <button
+                                type="button"
+                                onClick={() => setGalleryExpanded((v) => !v)}
+                                className="flex min-h-[48px] items-center gap-2 rounded-full border-2 border-primary/25 bg-white px-7 text-base font-semibold text-primary transition-colors hover:bg-secondary"
+                            >
+                                {galleryExpanded ? 'Ver menos' : `Ver mais fotos (${gallery.length - GALLERY_PAGE_SIZE})`}
+                                <ChevronDown className={`h-4 w-4 transition-transform ${galleryExpanded ? 'rotate-180' : ''}`} />
+                            </button>
+                        </div>
+                    )}
                 </div>
             </section>
 

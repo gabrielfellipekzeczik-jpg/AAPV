@@ -187,35 +187,36 @@ insert into aapv.site_settings (
   doacao_title, doacao_subtitle,
   galeria_subtitle, equipe_subtitle,
   phone_display, whatsapp_number,
-  pix_key, address_text, contact_email, footer_text
+  pix_key, pix_key_label, address_text, contact_email, footer_text
 )
 select
   'https://horizons-cdn.hostinger.com/a3d8b2e4-b9c0-4e7c-97c1-ed108018869a/409c760e15f8358949ecf02bdf32910e.png',
-  'A Associação Amor pela Vida atua no Piauí levando cesta básica, fraldas e medicamentos para famílias, idosos e pessoas acamadas que precisam de ajuda hoje — não amanhã.',
-  'https://images.hostinger.com/f4036fb9-33ee-4534-b094-e0d9dacfe89b.png',
-  'A AAPV nasceu do trabalho voluntário de moradores que decidiram não esperar por soluções distantes. Começamos entregando marmitas em um único bairro e hoje mantemos uma rede de doadores, voluntários e famílias cadastradas.',
-  'garantir dignidade a quem vive em situação de vulnerabilidade, atendendo primeiro o que não pode esperar — alimento, higiene e medicamento.',
+  'A Associação Amor pela Vida acolhe famílias carentes com crianças e adultos com necessidades especiais, levando cesta básica, fraldas e medicamentos a quem precisa de ajuda hoje — não amanhã.',
+  '/gallery/aapv-11.jpg',
+  'A AAPV nasceu do trabalho voluntário de moradores que decidiram não esperar por soluções distantes. Hoje acolhemos famílias carentes com crianças e adultos com necessidades especiais, mantendo uma rede de doadores, voluntários e famílias cadastradas.',
+  'cuidar de famílias carentes com crianças e adultos com necessidades especiais, atendendo primeiro o que não pode esperar — alimento, higiene e medicamento.',
   'Cada doação recebida é convertida em itens, entregue por voluntários e registrada. Nada fica no caminho: quem doa sabe exatamente para onde o recurso foi.',
   'Todas as doações são destinadas a cesta básica, fraldas e medicamentos',
-  'https://images.hostinger.com/82ddfd06-98e1-45b8-b3ec-564d0f08add5.png',
-  'https://images.hostinger.com/c521db58-8e2c-4211-87ab-427fdd77f2ad.png',
+  '/gallery/aapv-14.jpg',
+  '/gallery/aapv-19.jpg',
   'Doe hoje. A entrega acontece esta semana.',
   'Escolha um valor sugerido ou informe quanto quiser doar. A doação é única, feita por PIX, e se transforma em cesta básica, fraldas e medicamentos para famílias atendidas pela AAPV.',
-  'Cada foto é um registro real do trabalho voluntário da AAPV — cestas básicas, fraldas e medicamentos chegando às famílias, idosos e crianças atendidas pela associação.',
+  'Cada foto é um registro real do trabalho voluntário da AAPV — cestas básicas, fraldas e medicamentos chegando às famílias carentes com crianças e adultos com necessidades especiais atendidas pela associação.',
   'A AAPV é movida por voluntários. Conheça a estrutura que organiza o trabalho — da presidência às equipes que fazem a doação chegar a quem precisa.',
   '(86) 99456-5299',
   '5586994565299',
-  '(86) 99456-5299',
-  'Teresina, Piauí — Brasil',
+  '01391598350',
+  'CPF',
+  'Residencial Francisca Trindade, CS 33, QD I — Santa Maria, Teresina/PI',
   'contato@aapv.org.br',
-  'Associação Amor pela Vida — trabalho voluntário para levar alimento, higiene e saúde a quem mais precisa.'
+  'Associação Amor pela Vida — cuidamos de famílias carentes com crianças e adultos com necessidades especiais, levando alimento, higiene e saúde a quem mais precisa.'
 where not exists (select 1 from aapv.site_settings);
 
 insert into aapv.needs (icon, title, description, "order")
 select * from (values
-  ('ShoppingBasket', 'Cesta básica', 'Arroz, feijão, óleo e itens essenciais entregues diretamente às famílias cadastradas.', 0),
-  ('Baby', 'Fraldas', 'Fraldas infantis e geriátricas para bebês, idosos e pessoas acamadas.', 1),
-  ('Pill', 'Medicamentos', 'Remédios de uso contínuo e itens de primeiros socorros para quem não pode comprar.', 2)
+  ('ShoppingBasket', 'Cesta básica', 'Arroz, feijão, óleo e itens essenciais entregues diretamente às famílias carentes cadastradas.', 0),
+  ('Baby', 'Fraldas', 'Fraldas infantis e geriátricas para crianças e adultos com necessidades especiais.', 1),
+  ('Pill', 'Medicamentos', 'Remédios de uso contínuo e itens de cuidado para crianças e adultos especiais que não podem comprar.', 2)
 ) as v(icon, title, description, "order")
 where not exists (select 1 from aapv.needs);
 
@@ -258,9 +259,9 @@ insert into aapv.team_members (icon, role_title, name_label, description, level,
 select * from (values
   ('Crown', 'Presidência', 'Diretoria Executiva', 'Representa a associação, define diretrizes e responde pela AAPV perante doadores e parceiros.', 0, 0),
   ('Users', 'Coordenação Geral', 'Coordenadores', 'Planejam as ações, organizam a agenda de entregas e supervisionam as equipes de campo.', 1, 0),
-  ('HeartHandshake', 'Assistência Social', 'Assistentes Sociais', 'Cadastram famílias, avaliam necessidades e garantem que a ajuda chegue a quem mais precisa.', 2, 0),
+  ('HeartHandshake', 'Assistência Social', 'Assistentes Sociais', 'Cadastram famílias carentes, avaliam necessidades de crianças e adultos especiais e garantem que a ajuda chegue a quem mais precisa.', 2, 0),
   ('Package', 'Logística & Doações', 'Equipe de Logística', 'Recebem, separam e distribuem cestas básicas, fraldas e medicamentos às famílias atendidas.', 2, 1),
-  ('Stethoscope', 'Saúde & Medicamentos', 'Equipe de Saúde', 'Orienta o uso correto dos medicamentos e cuida dos casos de idosos e pessoas acamadas.', 2, 2),
+  ('Stethoscope', 'Saúde & Medicamentos', 'Equipe de Saúde', 'Orienta o uso correto dos medicamentos e cuida dos casos de crianças e adultos com necessidades especiais.', 2, 2),
   ('Megaphone', 'Comunicação & Captação', 'Equipe de Comunicação', 'Divulga as ações, mobiliza doadores e mantém a transparência sobre o uso das doações.', 2, 3)
 ) as v(icon, role_title, name_label, description, level, "order")
 where not exists (select 1 from aapv.team_members);
