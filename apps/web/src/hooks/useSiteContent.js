@@ -19,6 +19,7 @@ export const DEFAULT_SETTINGS = {
   quem_somos_missao_label: 'Nossa missão:',
   quem_somos_missao_texto: 'cuidar de famílias carentes com crianças e adultos com necessidades especiais, atendendo primeiro o que não pode esperar — alimento, higiene e medicamento.',
   quem_somos_p3: 'Cada doação recebida é convertida em itens, entregue por voluntários e registrada. Nada fica no caminho: quem doa sabe exatamente para onde o recurso foi.',
+  quem_somos_image: '/gallery/aapv-04.jpg',
   acoes_title: 'Todas as doações são destinadas a cesta básica, fraldas e medicamentos',
   acoes_image_1: '/gallery/aapv-14.jpg',
   acoes_image_2: '/gallery/aapv-19.jpg',

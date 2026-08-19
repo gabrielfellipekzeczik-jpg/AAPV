@@ -33,6 +33,7 @@ const sections = [
       { name: 'quem_somos_missao_label', label: 'Rótulo em negrito (ex: Nossa missão:)', type: 'text' },
       { name: 'quem_somos_missao_texto', label: 'Texto da missão (continua depois do rótulo acima)', type: 'textarea' },
       { name: 'quem_somos_p3', label: 'Parágrafo 3', type: 'textarea' },
+      { name: 'quem_somos_image', label: 'Foto', type: 'image' },
     ],
   },
   {

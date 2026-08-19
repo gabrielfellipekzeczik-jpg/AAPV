@@ -30,6 +30,7 @@ create table if not exists aapv.site_settings (
   quem_somos_missao_label text default 'Nossa missão:',
   quem_somos_missao_texto text,
   quem_somos_p3 text,
+  quem_somos_image text,
 
   acoes_title text,
   acoes_image_1 text,
@@ -60,6 +61,10 @@ create table if not exists aapv.site_settings (
 
   updated_at timestamptz default now()
 );
+
+-- Compatibilidade com instalações anteriores do banco
+alter table aapv.site_settings
+  add column if not exists quem_somos_image text;
 
 -- 2. Cards da seção "Ações / Destino das doações" (cesta básica, fraldas...)
 create table if not exists aapv.needs (
