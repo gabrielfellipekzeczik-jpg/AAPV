@@ -54,6 +54,9 @@ create table if not exists aapv.site_settings (
   pix_key text,
   pix_key_label text default 'telefone',
   pix_static_code text,
+  monthly_amount numeric default 30,
+  monthly_pix_code text,
+  volunteer_whatsapp_message text default 'Olá! Quero ser voluntário(a) da AAPV.',
 
   address_text text,
   contact_email text,
@@ -65,6 +68,12 @@ create table if not exists aapv.site_settings (
 -- Compatibilidade com instalações anteriores do banco
 alter table aapv.site_settings
   add column if not exists quem_somos_image text;
+alter table aapv.site_settings
+  add column if not exists monthly_amount numeric default 30;
+alter table aapv.site_settings
+  add column if not exists monthly_pix_code text;
+alter table aapv.site_settings
+  add column if not exists volunteer_whatsapp_message text default 'Olá! Quero ser voluntário(a) da AAPV.';
 
 -- 2. Cards da seção "Ações / Destino das doações" (cesta básica, fraldas...)
 create table if not exists aapv.needs (

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
-import { Heart, Copy, Check, MessageCircle, ArrowRight, Menu, X, Wallet, ChevronDown, Lock } from 'lucide-react';
+import { Heart, Copy, Check, MessageCircle, ArrowRight, Menu, X, Wallet, ChevronDown, Lock, Calendar, Users } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import CountUp from '@/components/CountUp';
 import PixModal from '@/components/PixModal';
@@ -203,6 +203,91 @@ function DonationCard({ settings, pixAmounts, whatsappLink }) {
                 pixKey={settings.pix_key}
                 pixKeyLabel={settings.pix_key_label}
             />
+        </div>
+    );
+}
+
+function MonthlySupportCard({ settings }) {
+    const [modalOpen, setModalOpen] = useState(false);
+    const amount = Number(settings.monthly_amount) || 30;
+
+    return (
+        <div className="flex h-full flex-col rounded-[1.75rem] border border-border bg-white p-6 shadow-[0_16px_36px_-30px_rgba(120,20,30,0.35)]">
+            <div className="flex items-start justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
+                    <Calendar className="h-5 w-5" strokeWidth={1.8} />
+                </div>
+                <Heart className="h-5 w-5 text-primary/15" />
+            </div>
+            <h3 className="mt-4 font-display text-xl font-bold text-foreground">Apoiador Mensal</h3>
+            <p className="mt-1 text-sm text-muted-foreground">Apoio contínuo e recorrente</p>
+
+            <p className="mt-5 text-xs uppercase tracking-widest text-muted-foreground">a partir de</p>
+            <p className="font-display text-3xl font-extrabold text-foreground">
+                R$ {amount}<span className="text-base font-semibold text-muted-foreground">/mês</span>
+            </p>
+
+            <ul className="mt-5 flex-1 space-y-2 text-sm text-foreground/80">
+                {['Garante entregas mensais às famílias atendidas', 'Acompanhe o impacto da sua contribuição'].map((t) => (
+                    <li key={t} className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} /> {t}
+                    </li>
+                ))}
+            </ul>
+
+            <button
+                type="button"
+                onClick={() => setModalOpen(true)}
+                className="mt-6 flex min-h-[46px] items-center justify-center gap-2 rounded-full border-2 border-primary/25 px-6 text-sm font-bold text-primary transition-colors hover:bg-secondary"
+            >
+                <Wallet className="h-4 w-4" />
+                Doar via PIX
+            </button>
+
+            <PixModal
+                open={modalOpen}
+                onClose={() => setModalOpen(false)}
+                title={`Apoio Mensal — R$ ${amount}/mês`}
+                description="Sua doação recorrente mantém as ações da AAPV ativas todo mês."
+                pixCode={settings.monthly_pix_code}
+                pixKey={settings.pix_key}
+                pixKeyLabel={settings.pix_key_label}
+            />
+        </div>
+    );
+}
+
+function VolunteerCard({ settings }) {
+    const message = settings.volunteer_whatsapp_message || 'Olá! Quero ser voluntário(a) da AAPV.';
+    const volunteerLink = `https://wa.me/${settings.whatsapp_number}?text=${encodeURIComponent(message)}`;
+
+    return (
+        <div className="flex h-full flex-col rounded-[1.75rem] border border-border bg-white p-6 shadow-[0_16px_36px_-30px_rgba(120,20,30,0.35)]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
+                <Users className="h-5 w-5" strokeWidth={1.8} />
+            </div>
+            <h3 className="mt-4 font-display text-xl font-bold text-foreground">Seja Colaborador(a)</h3>
+            <p className="mt-1 text-sm text-muted-foreground">Doe seu tempo para ajudar famílias carentes</p>
+
+            <p className="mt-5 text-xs uppercase tracking-widest text-muted-foreground">sua contribuição</p>
+            <p className="font-display text-2xl italic font-semibold text-foreground">Tempo</p>
+
+            <ul className="mt-5 flex-1 space-y-2 text-sm text-foreground/80">
+                {['Participe das ações da AAPV', 'Faça parte da nossa rede de voluntários'].map((t) => (
+                    <li key={t} className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} /> {t}
+                    </li>
+                ))}
+            </ul>
+
+            <a
+                href={volunteerLink}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 flex min-h-[46px] items-center justify-center gap-2 rounded-full border-2 border-primary/25 px-6 text-sm font-bold text-primary transition-colors hover:bg-secondary"
+            >
+                Quero Participar
+            </a>
         </div>
     );
 }
@@ -420,11 +505,17 @@ export default function HomePage() {
                         </span>
                     </div>
                 </Reveal>
-                <Reveal delay={0.1}>
-                    <div className="mx-auto mt-8 max-w-md">
+                <div className="mt-10 grid items-start gap-6 lg:grid-cols-3 lg:items-center">
+                    <Reveal delay={0.05}>
+                        <MonthlySupportCard settings={settings} />
+                    </Reveal>
+                    <Reveal delay={0.1}>
                         <DonationCard settings={settings} pixAmounts={pixAmounts} whatsappLink={whatsappLink} />
-                    </div>
-                </Reveal>
+                    </Reveal>
+                    <Reveal delay={0.15}>
+                        <VolunteerCard settings={settings} />
+                    </Reveal>
+                </div>
             </section>
 
             {/* GALERIA */}

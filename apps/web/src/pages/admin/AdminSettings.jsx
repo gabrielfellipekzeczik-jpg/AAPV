@@ -91,6 +91,24 @@ const sections = [
     ],
   },
   {
+    title: 'Apoiador Mensal',
+    fields: [
+      { name: 'monthly_amount', label: 'Valor sugerido do apoio mensal (R$)', type: 'number', placeholder: '30' },
+      {
+        name: 'monthly_pix_code',
+        label: 'Código PIX copia e cola para o apoio mensal',
+        type: 'textarea',
+        hint: 'Gere no seu banco um "Pix Copia e Cola" com o valor mensal sugerido e cole aqui. Usado para o QR Code e o botão de copiar do card "Apoiador Mensal".',
+      },
+    ],
+  },
+  {
+    title: 'Seja Colaborador(a)',
+    fields: [
+      { name: 'volunteer_whatsapp_message', label: 'Mensagem de WhatsApp ao clicar em "Quero Participar"', type: 'text', placeholder: 'Olá! Quero ser voluntário(a) da AAPV.' },
+    ],
+  },
+  {
     title: 'Rodapé',
     fields: [
       { name: 'footer_text', label: 'Texto de descrição do rodapé', type: 'textarea' },
