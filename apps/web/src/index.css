@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Outfit", sans-serif;
+  overflow-x: clip;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 355 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 355 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 355 30% 12%;
+    --primary: 355 78% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 355 60% 97%;
+    --secondary-foreground: 355 40% 20%;
+    --muted: 20 14% 96%;
+    --muted-foreground: 355 8% 42%;
+    --accent: 355 90% 96%;
+    --accent-foreground: 355 60% 30%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 355 25% 90%;
+    --input: 355 25% 88%;
+    --ring: 355 78% 56%;
+    --radius: 1rem;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+}
+
+@keyframes aapv-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: aapv-marquee 28s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+}
