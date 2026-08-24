@@ -25,6 +25,18 @@ export default function PixModal({ open, onClose, title, description, pixCode, p
 
   const codeToUse = pixCode || pixKey;
 
+  const copyAndOpenBank = async () => {
+    await copyToClipboard(codeToUse);
+
+    if (isAndroid) {
+      // Não existe um "seletor de bancos" oficial do Pix — isso tenta abrir o
+      // app do banco via intent, mas só funciona se o banco tiver registrado
+      // esse esquema. Se nenhum app reconhecer, o Android ignora silenciosamente.
+      const encoded = encodeURIComponent(codeToUse);
+      window.location.href = `intent://#Intent;scheme=pix;action=android.intent.action.VIEW;S.br_code=${encoded};end`;
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
       <div
@@ -74,20 +86,20 @@ export default function PixModal({ open, onClose, title, description, pixCode, p
 
         <div className="space-y-3">
           <button
-            onClick={() => copyToClipboard(codeToUse)}
+            onClick={copyAndOpenBank}
             className={`w-full font-bold py-3.5 rounded-full transition-all duration-300 flex items-center justify-center gap-2 ${
               copied ? 'bg-green-600 text-white' : 'bg-primary text-primary-foreground hover:opacity-90'
             }`}
           >
             {copied ? <Check size={18} /> : <Copy size={18} />}
-            {copied ? 'Código copiado!' : 'Copiar código e ir pro banco'}
+            {copied ? 'Código copiado!' : isAndroid ? 'Copiar e abrir app do banco' : 'Copiar código e ir pro banco'}
           </button>
         </div>
 
         <p className="text-xs text-muted-foreground text-center mt-4 leading-relaxed flex items-center justify-center gap-1.5">
           <Smartphone size={14} className="shrink-0" />
           {isAndroid
-            ? 'Copie o código, abra o app do seu banco e escolha "Pix Copia e Cola" — ou escaneie o QR Code acima.'
+            ? 'O código já é copiado — se o seu banco não abrir sozinho, entre no app, escolha "Pix Copia e Cola" e cole o código, ou escaneie o QR Code acima.'
             : 'O código já é copiado automaticamente — abra o app do seu banco, escolha "Pix Copia e Cola" e cole o código, ou escaneie o QR Code acima.'}
         </p>
       </div>
