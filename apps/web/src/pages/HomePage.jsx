@@ -334,9 +334,11 @@ function FloatingActions({ settings, whatsappLink }) {
                 href={whatsappLink}
                 target="_blank"
                 rel="noreferrer"
-                className="flex min-h-[42px] items-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-bold text-white shadow-[0_16px_30px_-12px_rgba(0,90,40,0.6)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+                aria-label="Falar no WhatsApp"
+                title="Falar no WhatsApp"
+                className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_16px_30px_-12px_rgba(0,90,40,0.6)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             >
-                <MessageCircle className="h-3.5 w-3.5" /> {settings.phone_display}
+                <MessageCircle className="h-5 w-5" />
             </a>
         </div>
     );
@@ -563,12 +565,12 @@ export default function HomePage() {
                         {visibleGallery.map((g, i) => (
                             <Reveal key={g.id ?? g.image_url} delay={0.05 * i}>
                                 <figure className="group relative overflow-hidden rounded-[1.25rem] bg-white shadow-[0_20px_40px_-28px_rgba(120,20,30,0.4)]">
-                                    <div className="aspect-[4/3] overflow-hidden">
+                                    <div className="aspect-[4/3] overflow-hidden bg-secondary">
                                         <img
                                             src={g.image_url}
                                             alt={g.alt_text || g.caption || ''}
                                             loading="lazy"
-                                            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                            className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
                                         />
                                     </div>
                                     {g.caption && (

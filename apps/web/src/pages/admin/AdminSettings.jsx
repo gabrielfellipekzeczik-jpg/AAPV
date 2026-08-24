@@ -81,24 +81,12 @@ const sections = [
     title: 'PIX — Doações',
     fields: [
       { name: 'pix_key', label: 'Chave PIX', type: 'text', placeholder: '(86) 99456-5299' },
-      { name: 'pix_key_label', label: 'Tipo da chave (ex: telefone, e-mail, CPF, aleatória)', type: 'text', placeholder: 'telefone' },
       {
-        name: 'pix_static_code',
-        label: 'Código PIX estático (copia e cola sem valor fixo)',
-        type: 'textarea',
-        hint: 'Gere no seu banco um "Pix Copia e Cola" sem valor definido (chave estática). Ele é usado quando a pessoa escolhe "Valor Livre" no site. Os valores fixos (R$ 25, R$ 50...) são configurados em "Valores do PIX".',
-      },
-    ],
-  },
-  {
-    title: 'Apoiador Mensal',
-    fields: [
-      { name: 'monthly_amount', label: 'Valor sugerido do apoio mensal (R$)', type: 'number', placeholder: '30' },
-      {
-        name: 'monthly_pix_code',
-        label: 'Código PIX copia e cola para o apoio mensal',
-        type: 'textarea',
-        hint: 'Gere no seu banco um "Pix Copia e Cola" com o valor mensal sugerido e cole aqui. Usado para o QR Code e o botão de copiar do card "Apoiador Mensal".',
+        name: 'pix_key_label',
+        label: 'Tipo da chave (ex: telefone, e-mail, CPF, aleatória)',
+        type: 'text',
+        placeholder: 'telefone',
+        hint: 'Os códigos PIX copia e cola (valores fixos, apoio mensal e valor livre) ficam todos em "Valores do PIX", no menu lateral.',
       },
     ],
   },

@@ -95,7 +95,7 @@ export default function AdminCrudPage({ tableName, title, description, fields, i
     <div className="p-6 sm:p-8 max-w-5xl">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="font-display text-2xl font-bold text-foreground">{title}</h1>
+          {title && <h1 className="font-display text-2xl font-bold text-foreground">{title}</h1>}
           {description && <p className="text-sm text-muted-foreground mt-1">{description}</p>}
         </div>
         {editing === null && (
